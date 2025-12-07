@@ -1,0 +1,4 @@
+name: feature-poster
+capabilities:
+  - reddit
+  - http

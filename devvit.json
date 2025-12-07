@@ -1,0 +1,19 @@
+{
+  "name": "feature-poster",
+    "blocks": {
+      "entry": "src/main.ts"
+  },
+  "permissions": {
+    "reddit": {
+      "enable": true,
+      "asUser": [
+        "SUBMIT_POST",
+        "SUBMIT_COMMENT"
+      ]
+    },
+    "http": {
+      "enable": true,
+      "domains": ["discord.com"]
+    }
+  }
+}
