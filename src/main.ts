@@ -847,7 +847,7 @@ export async function checkForNewPreviousQuestions(
     if (!post.title.includes("] - ")) continue;
 
     const question = post.title.substring(post.title.indexOf("] - ") + 4);
-    questions.push(question);
+    questions.unshift(question);
 
     if (createdAt.getTime() > maxTimestamp) {
       maxTimestamp = createdAt.getTime();
@@ -999,7 +999,7 @@ export const reviewPostDetails = Devvit.createForm(
       });
       console.log('✅ Post Successful! ' + post.title);
       context.ui.showForm(whatNextForm, {
-                  'communityHomeTitle': postTitle.split(' - ')[0],
+                  'communityHomeTitle': postTitle.substring('This week in '.length),
                   'questionOfTheWeek':  question,
                   'postURL': post.url,
                 });
@@ -1102,9 +1102,10 @@ export const whatNextForm = Devvit.createForm(
       },
       body: JSON.stringify({
         content: values.discordAnnouncement,
+		    flags: 1, //makes it an announcement post
       }),
     });
-    if(response) {
+    if(response.ok) {
       context.ui.showToast({
           text: 'Announced to Discord successfully!',
           appearance: 'success',
